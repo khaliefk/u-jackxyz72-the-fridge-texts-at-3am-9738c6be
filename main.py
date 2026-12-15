@@ -1,6 +1,9 @@
+"""Fridge texts at 3am: write the one-line entry to output/entry.txt."""
+
 import os
 
 
+# The four beats of the text: opener, visit count, contents, closing.
 def pieces():
     opening = "u up?"
     visit = "fourth" + " visit " + "tonight."
@@ -11,6 +14,9 @@ def pieces():
 
 def compose():
     text = " ".join(pieces())
+    # Entry must stay a single line within the length limit.
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be one line")
     if len(text) < 1 or len(text) > 160:
         raise ValueError(len(text))
     return text
