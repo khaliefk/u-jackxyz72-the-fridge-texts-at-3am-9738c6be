@@ -1,24 +1,44 @@
-"""Write the fridge's 3am text to /output/entry.txt."""
-
-from pathlib import Path
-
-ENTRY = (
-    "u up? fourth visit tonight. still just pickles, eggs, and hope. "
-    "i checked with you every time."
-)
+import os
 
 
-def main() -> None:
-    assert 1 <= len(ENTRY) <= 160, len(ENTRY)
-    try:
-        out = Path("/output/entry.txt")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(ENTRY, encoding="utf-8")
-    except OSError:
-        out = Path("output/entry.txt")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(ENTRY, encoding="utf-8")
+def pieces():
+    opening = "u up?"
+    visit = "fourth" + " visit " + "tonight."
+    contents = ", ".join(["still just pickles", "eggs", "and hope."])
+    closing = " ".join(["i", "checked", "with", "you", "every", "time."])
+    return [opening, visit, contents, closing]
+
+
+def compose():
+    text = " ".join(pieces())
+    if len(text) < 1 or len(text) > 160:
+        raise ValueError(len(text))
+    return text
+
+
+def destinations():
+    yield "/output/entry.txt"
+    yield os.path.join("output", "entry.txt")
+
+
+def save(text):
+    last_error = None
+    for target in destinations():
+        folder = os.path.dirname(target)
+        try:
+            if folder:
+                os.makedirs(folder, exist_ok=True)
+            with open(target, "w", encoding="utf-8") as handle:
+                handle.write(text)
+            return target
+        except OSError as err:
+            last_error = err
+    raise last_error
+
+
+def run():
+    save(compose())
 
 
 if __name__ == "__main__":
-    main()
+    run()
