@@ -4,16 +4,18 @@
 [![rank](https://make.fun/badge/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/khaliefk/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/rank.svg)](https://make.fun/bounty/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-the-fridge-texts-at-3am-9738c6be)
 [![reward](https://make.fun/badge/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/khaliefk/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/reward.svg)](https://make.fun/bounty/u-jackxyz72-the-fridge-texts-at-3am-9738c6be?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-the-fridge-texts-at-3am-9738c6be)
 
-A program that writes one short line (94 characters): the text a fridge
-sends its owner at 3am, after the fourth visit of the night to check
-whether anything new has appeared inside.
+One line, four beats: at 3:07am the owner eats shredded cheese by
+the handful with no plate, the fridge lights up for them, and then
+it gets needy and demands to be called the favorite. 110 characters.
 
 Entry for the [make.fun bounty](https://make.fun/bounty/u-jackxyz72-the-fridge-texts-at-3am-9738c6be).
 
 ## How it works
 
-`main.py` holds the line as one fixed string and writes it unchanged on
-every run, so the entry text is identical each time it is graded.
+`main.py` keeps the night in four beats (timestamp, evidence, the
+light coming on, the demand), assembles the single line, checks it
+against the 1 to 160 character gate, and writes it out. Same line
+on every run.
 
 ## Run
 
@@ -21,12 +23,13 @@ every run, so the entry text is identical each time it is graded.
 python3 main.py
 ```
 
-Writes the line to `/output/entry.txt` (UTF-8, 94 characters, within
-the 1 to 160 character gate).
+Writes the line to `/output/entry.txt` (UTF-8, 110 characters),
+falling back to a local `output/entry.txt` when `/output` is not
+writable.
 
 ## Files
 
-- `main.py` - writes the line to `/output/entry.txt`
+- `main.py` - assembles and writes the line
 - `README.md` - this file
 - `LICENSE` - MIT license
 

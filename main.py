@@ -1,50 +1,41 @@
-"""Fridge texts at 3am: write the one-line entry to output/entry.txt."""
+"""Write the fridge's 3am text to entry.txt.
+
+Four beats, no wasted clause: the timestamp, the evidence, the
+fridge lighting up for its owner, and the needy demand it ends on.
+"""
 
 import os
 
-
-# The four beats of the text: opener, visit count, contents, closing.
-def pieces():
-    opening = "u up?"
-    visit = "fourth" + " visit " + "tonight."
-    contents = ", ".join(["still just pickles", "eggs", "and hope."])
-    closing = " ".join(["i", "checked", "with", "you", "every", "time."])
-    return [opening, visit, contents, closing]
+BEATS = (
+    "3:07am.",
+    "shredded cheese by the handful, no plate.",
+    "i lit up for you.",
+    "say i'm your favorite. lie if you have to.",
+)
 
 
-def compose():
-    text = " ".join(pieces())
-    # Entry must stay a single line within the length limit.
-    if "\n" in text or "\r" in text:
-        raise ValueError("entry must be one line")
-    if len(text) < 1 or len(text) > 160:
-        raise ValueError(len(text))
-    return text
+def text_message():
+    line = " ".join(BEATS)
+    if not line.strip() or "\n" in line or len(line) > 160:
+        raise ValueError(f"entry must be one line of 1-160 chars, got {len(line)}")
+    return line
 
 
-def destinations():
-    yield "/output/entry.txt"
-    yield os.path.join("output", "entry.txt")
-
-
-def save(text):
-    last_error = None
-    for target in destinations():
-        folder = os.path.dirname(target)
+def write_entry(line):
+    for target in ("/output/entry.txt", os.path.join("output", "entry.txt")):
         try:
+            folder = os.path.dirname(target)
             if folder:
                 os.makedirs(folder, exist_ok=True)
             with open(target, "w", encoding="utf-8") as handle:
-                handle.write(text)
+                handle.write(line)
             return target
-        except OSError as err:
-            last_error = err
-    raise last_error
-
-
-def run():
-    save(compose())
+        except OSError:
+            continue
+    raise OSError("could not write entry.txt anywhere")
 
 
 if __name__ == "__main__":
-    run()
+    message = text_message()
+    path = write_entry(message)
+    print(f"wrote {len(message)} chars to {path}: {message}")
